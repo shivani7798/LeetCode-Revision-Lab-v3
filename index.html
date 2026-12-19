@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A personal LeetCode practice and spaced-revision workspace.">
+<title>LeetCode Revision Lab</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="mark">LC</span><span>Revision Lab</span></a><div class="top-actions"><span id="userLabel" class="muted"></span><button id="signOut" class="ghost hidden">Sign out</button></div></header>
+<main>
+<section id="authView" class="auth-wrap">
+  <div class="auth-card"><div class="eyebrow">PRACTICE WITH INTENTION</div><h1>Your problem-solving workspace.</h1><p class="muted">Sign in to keep your problem history, revision schedule and learning analytics synced across devices.</p>
+  <div class="auth-tabs"><button class="auth-tab active" data-mode="signin">Sign in</button><button class="auth-tab" data-mode="signup">Create account</button></div>
+  <form id="authForm"><label>Email<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label><button class="primary" id="authSubmit">Sign in</button></form>
+  <div class="or"><span>or</span></div><button id="googleSignIn" class="google">Continue with Google</button><p id="authMessage" class="message" role="status"></p><p class="tiny muted">Your data is private to your account. Use the same sign-in method on every device.</p></div>
+</section>
+<section id="appView" class="hidden">
+  <div class="welcome"><div><div class="eyebrow">YOUR PRACTICE OVERVIEW</div><h1>Good work compounds.</h1><p class="muted">A clear view of what you’ve solved, what needs another look, and where to focus next.</p></div><div class="date-chip" id="today"></div></div>
+  <nav class="tabs"><button class="tab active" data-view="overview">Overview</button><button class="tab" data-view="catalogue">Problem catalogue</button><button class="tab" data-view="revisions">Revision queue <span id="dueBadge" class="count">0</span></button><button class="tab" data-view="analytics">Analytics</button><button class="tab" data-view="settings">Settings</button></nav>
+  <section id="overview" class="view active">
+    <div class="stats" id="stats"></div>
+    <div class="layout-two"><article class="card"><div class="card-head"><div><h2>Practice activity</h2><p class="muted">Problems added to your tracker over the last 14 days</p></div></div><canvas id="activityChart" height="180"></canvas></article><article class="card"><h2>Today’s focus</h2><div id="focusCard"></div></article></div>
+    <div class="layout-two"><article class="card"><h2>Next revisions</h2><div id="nextRevisions"></div></article><article class="card"><h2>Topics to revisit</h2><div id="weakTopics"></div></article></div>
+  </section>
+  <section id="catalogue" class="view">
+    <article class="card"><div class="card-head wrap"><div><h2>LeetCode problem catalogue</h2><p class="muted">Search real problem metadata and add problems to your personal tracker.</p></div><button id="refreshCatalogue" class="secondary">Refresh catalogue</button></div>
+      <div class="filters"><input id="problemSearch" placeholder="Search by title or number…"><select id="difficultyFilter"><option value="">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option></select><select id="topicFilter"><option value="">All topics</option></select></div>
+      <p id="catalogueStatus" class="message"></p><div id="catalogueList" class="problem-grid"></div><div class="pager"><button id="prevPage" class="secondary">Previous</button><span id="pageInfo" class="muted tiny"></span><button id="nextPage" class="secondary">Next</button></div>
+    </article>
+  </section>
+  <section id="revisions" class="view"><article class="card"><div class="card-head"><div><h2>Revision queue</h2><p class="muted">Recall the approach before opening your notes. Log the outcome to schedule the next review.</p></div><span class="date-chip" id="dueTotal">0 due</span></div><div id="revisionList"></div></article></section>
+  <section id="analytics" class="view"><div class="layout-two"><article class="card"><h2>Topic confidence</h2><p class="muted">Based on your self-rated confidence for tracked problems.</p><div id="topicAnalytics" class="bars"></div></article><article class="card"><h2>Learning signals</h2><div id="learningSignals"></div></article></div><article class="card spaced"><h2>Difficulty distribution</h2><div id="difficultyAnalytics" class="bars"></div></article></section>
+  <section id="settings" class="view"><div class="layout-two"><article class="card"><h2>Weekly schedule</h2><p class="muted">Choose dedicated revision and reflection days. All other days are practice days.</p><div id="scheduleEditor" class="schedule"></div><button id="saveSchedule" class="primary">Save schedule</button><p id="scheduleMessage" class="message"></p></article><article class="card"><h2>Account & data</h2><p class="muted">Your progress is stored in Supabase and linked to your account. No manual JSON backup is required.</p><div class="info-block"><b>Problem catalogue</b><p>Metadata is fetched from a community-maintained LeetCode API. Availability and response shape can change independently of this app.</p></div><div class="info-block"><b>Privacy</b><p>Row Level Security policies restrict personal progress to the signed-in account.</p></div></article></div></section>
+</section>
+</main>
+<dialog id="problemDialog"><form method="dialog" id="progressForm"><div class="dialog-head"><div><div class="eyebrow">YOUR PROGRESS</div><h2 id="dialogTitle">Track problem</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="dialogSlug"><div class="form-grid"><label>Status<select id="progressStatus"><option>Attempted</option><option>Solved</option><option>Needs revision</option><option>Mastered</option></select></label><label>Confidence<select id="confidence"><option value="1">1 — Need help</option><option value="2">2 — Shaky</option><option value="3" selected>3 — Understand most of it</option><option value="4">4 — Confident</option><option value="5">5 — Can explain independently</option></select></label><label>Time spent (minutes)<input id="timeSpent" type="number" min="0" placeholder="e.g. 35"></label><label>Attempts<input id="attempts" type="number" min="1" value="1"></label><label>Hints used<input id="hints" type="number" min="0" value="0"></label><label class="check"><input id="complexity" type="checkbox"> I can explain time and space complexity</label></div><label>Approach / takeaway<textarea id="notes" rows="4" placeholder="Pattern, key insight, mistake to avoid…"></textarea></label><div class="dialog-actions"><button type="button" class="secondary" id="removeProgress">Remove from tracker</button><button class="primary" id="saveProgress" value="default">Save progress</button></div><p id="dialogMessage" class="message"></p></form></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body></html>
